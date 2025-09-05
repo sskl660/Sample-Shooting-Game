@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1945 - 슈팅 게임</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="game-header">
+            <h1>1945 - 슈팅 게임</h1>
+            <div class="game-info">
+                <div class="score">점수: <span id="score">0</span></div>
+                <div class="lives">생명: <span id="lives">3</span></div>
+                <div class="level">레벨: <span id="level">1</span></div>
+                <div class="upgrade">업그레이드: <span id="upgrade">기본</span></div>
+            </div>
+        </div>
+        
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+        
+        <div class="game-controls">
+            <div class="controls-info">
+                <h3>조작법</h3>
+                <p>← → ↑ ↓ : 이동</p>
+                <p>스페이스바 : 발사</p>
+                <p>R : 게임 재시작</p>
+            </div>
+            
+            <div class="game-buttons">
+                <button id="startBtn" class="btn">게임 시작</button>
+                <button id="pauseBtn" class="btn">일시정지</button>
+                <button id="restartBtn" class="btn">재시작</button>
+            </div>
+        </div>
+        
+        <div id="gameOverScreen" class="game-over hidden">
+            <h2>게임 오버</h2>
+            <p>최종 점수: <span id="finalScore">0</span></p>
+            <button id="playAgainBtn" class="btn">다시 플레이</button>
+        </div>
+        
+        <div id="startScreen" class="start-screen">
+            <h2>1945 슈팅 게임</h2>
+            <p>적을 격추하고 생존하세요!</p>
+            <button id="gameStartBtn" class="btn">게임 시작</button>
+        </div>
+        
+        <div id="aircraftSelectionScreen" class="aircraft-selection hidden">
+            <h2>비행기 선택</h2>
+            <p>플레이할 비행기를 선택하세요</p>
+            
+            <div class="aircraft-options">
+                <div class="aircraft-option" data-type="basic">
+                    <div class="aircraft-preview basic-aircraft"></div>
+                    <h3>기본 전투기</h3>
+                    <p>균형잡힌 성능의 표준 전투기</p>
+                    <div class="aircraft-stats">
+                        <div>속도: ★★★</div>
+                        <div>체력: ★★★</div>
+                        <div>공격력: ★★★</div>
+                    </div>
+                </div>
+                
+                <div class="aircraft-option" data-type="attack">
+                    <div class="aircraft-preview attack-aircraft"></div>
+                    <h3>공격형 전투기</h3>
+                    <p>높은 공격력과 빠른 발사 속도</p>
+                    <div class="aircraft-stats">
+                        <div>속도: ★★★★</div>
+                        <div>체력: ★★</div>
+                        <div>공격력: ★★★★</div>
+                    </div>
+                </div>
+                
+                <div class="aircraft-option" data-type="defense">
+                    <div class="aircraft-preview defense-aircraft"></div>
+                    <h3>방어형 전투기</h3>
+                    <p>높은 체력과 강력한 폭발 공격</p>
+                    <div class="aircraft-stats">
+                        <div>속도: ★★</div>
+                        <div>체력: ★★★★</div>
+                        <div>공격력: ★★★</div>
+                    </div>
+                </div>
+            </div>
+            
+            <button id="confirmAircraftBtn" class="btn" disabled>선택 완료</button>
+        </div>
+    </div>
+
+    <!-- JavaScript 파일들 -->
+    <script src="js/utils.js"></script>
+    <script src="js/bullet.js"></script>
+    <script src="js/powerup.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/enemy.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>
